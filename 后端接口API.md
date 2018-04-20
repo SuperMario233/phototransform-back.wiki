@@ -1,8 +1,8 @@
 * 等原型和数据库定下来了可能还要改，改完了前后端确认没有问题就可以直接开发了。  
 ***
 
-## 接口
-### 1.发送短信验证码
+## 2.具体接口
+### 2.1 发送短信验证码
 * URL: /auth-code
 * METHOD: POST
 * Special Header：None
@@ -29,7 +29,7 @@
   * ......
 ```
 
-### 2.登录
+### 2.2 登录
 * URL: /sign-in
 * METHOD: POST
 * Special Header：None
@@ -57,7 +57,7 @@
   * ......
 ```
 
-### 3.注册
+### 2.3 注册
 * URL: /sign-up
 * METHOD: POST
 * Special Header：None
@@ -69,6 +69,7 @@
   3. String nickName
   4. String sex
   5. String description
+  6. String birthday
 ```
 * Response Parameters：
 ```
@@ -87,24 +88,79 @@
   * 200：成功
   * ......
 ```
-### 修改用户资料
+* Notice:
+```
+   1.昵称只能由字母、数字和下划线构成。
+   2.账号只能由字母和数字构成，而且必须二者皆有。
+   3.密码不得短于5位，且必须包含数字和字母。密码在后端先使用AES256算法解码，密钥为1Hbfh667adfASDFG,然后拼接一段salt，再做一次md5， 
+     再存入数据库中。
+   4.性别男用M表示，女用F表示
+   5.个人描述不得多于280个字符
+   6.生日格式为 yyyy-mm--dd
+```
+
+### 2.4 修改用户资料
 * URL: /modifiy-user
 * METHOD: POST
-* BODY: 
+* Special Header：None
+* Description: 接受一个待修改项列表和一个修改内容列表，根据它们修改数据库中的用户资料，然后
+* Request Parameters: 
 ```
-  String account;
-  String password;
-  String mobile;
-  String authCode;
+  1. String toBeModify
+  2. String content
+
+  example:
+  {
+     "toBeModify": "[1,3]",
+     "content": "['nicky','a single man']"
+  } 
 ```
-* CODE:
-  * 412： 账号、手机号错误等
-  * 401： 验证码错误
+* Response Parameters：
+```
+  1. String statusCode
+  2. String sessionKey
 
+  example：
+  {
+     "statusCode" : "401",
+     "sessionKey" : "375245fsdgrd63ghjgh6382"
+  }
+```
+* STATUS CODE: 
+```
+  * 401：用户不存在
+  * 200：成功
+  * ......
+```
+* Notice:
+```
+   1.两个请求参数实际上是字符串后的List，要求python可以解析
+   2.个人资料的项目用数字代表
+```
 
-
-### QQ登录
-* 
-
-## 存储
-* todo
+### 2.5 渲染图片
+* URL: /render
+* METHOD: GET
+* Special Header：None
+* Description: 接受一张风格图片和一张内容图片，以及请求渲染的用户的sessionKey，把风格图片的美术风格迁移到内容图片上，返回渲染后的内容图片。
+* Request Parameters: 
+```
+  1. String style
+  2. String content
+  3. String sessionKey
+```
+* Response Parameters：
+```
+  1. String statusCode
+  2. String content
+```
+* STATUS CODE: 
+```
+  * 401：内部错误
+  * 200：成功
+  * ......
+```
+* Notice:
+```
+   1.需要将图片转换成字符串，可以利用base64
+```
