@@ -1,6 +1,31 @@
 * 等原型和数据库定下来了可能还要改，改完了前后端确认没有问题就可以直接开发了。  
 ***
 
+## 1. 总体规定
+### 1.1 错误响应
+Freestyle手机客户端拟采用RESTful错误响应，所有访问当出现错误时，HTTP响应应该包含以下Header信息：<br>
+Content-Type：application/json<br>
+HTTP响应码，3xx，4xx，5xx<br>
+HTTP Body包含具体错误描述信息
+
+### 1.2 编码
+所有编码统一使用utf-8
+
+### 1.3 请求url
+暂时直接通过服务器公网IP访问，公网IP为：39.107.120.201
+
+### 1.4 后端平台说明
+```
+后端使用：
+Python 2.7.12
+Flask 0.12.2
+Uwsgi
+Nginx
+PyMySQL 0.8.0
+MySQL 5.7.21
+```
+
+
 ## 2.具体接口
 ### 2.1 发送短信验证码
 * URL: /auth-code
