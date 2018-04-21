@@ -58,7 +58,7 @@ MySQL 5.7.21
 * URL: /sign-in
 * METHOD: POST
 * Special Header：None
-* Description: 接受用户名和密码，在数据库中比对之后，返回登录操作的结果和用户对应的sessionKey。 对于qq用户，就把qq号当作用户名，把qq返回的tokenID当作密码。
+* Description: 接受用户名和密码，在数据库中比对之后，返回登录操作的结果和用户对应的sessionKey。 对于qq用户，就把openID作为用户名，密码为空。
 * Request Parameters: 
 ```
   1. String userName
@@ -93,8 +93,9 @@ MySQL 5.7.21
   2. String pwd
   3. String nickName
   4. String sex
-  5. String description
+  5. String mobile
   6. String birthday
+  7. String portrait
 ```
 * Response Parameters：
 ```
@@ -120,8 +121,7 @@ MySQL 5.7.21
    3.密码不得短于5位，且必须包含数字和字母。密码在后端先使用AES256算法解码，密钥为1Hbfh667adfASDFG,然后拼接一段salt，再做一次md5， 
      再存入数据库中。
    4.性别男用M表示，女用F表示
-   5.个人描述不得多于280个字符
-   6.生日格式为 yyyy-mm--dd
+   5.生日格式为 yyyy-mm--dd
 ```
 
 ### 2.4 修改用户资料
@@ -188,6 +188,26 @@ MySQL 5.7.21
 * Notice:
 ```
    1.需要将图片转换成字符串，可以利用base64
+```
+
+### 2.6 openID校验
+* URL: /chk-qq
+* METHOD: POST
+* Special Header：None
+* Description: 接受一个openID，检查在数据库中该ID是否存在，返回结果。
+* Request Parameters: 
+```
+  1. String openID
+```
+* Response Parameters：
+```
+  1. String statusCode
+```
+* STATUS CODE: 
+```
+  * 400：不存在
+  * 200：存在
+  * ......
 ```
 
 ### TODO:
