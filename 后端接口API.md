@@ -133,6 +133,7 @@ MySQL 5.7.21
 ```
   1. String toBeModify
   2. String content
+  3. String sessionKey
 
   example:
   {
@@ -188,20 +189,26 @@ MySQL 5.7.21
 * Notice:
 ```
    1.需要将图片转换成字符串，可以利用base64
+   2.style为风格编号。
 ```
 
-### 2.6 openID校验
-* URL: /chk-qq
+### 2.6 用户信息获取
+* URL: /get-userinfo
 * METHOD: POST
 * Special Header：None
-* Description: 接受一个openID，检查在数据库中该ID是否存在，返回结果。
+* Description: 接受一个用户名，返回用户的昵称、头像、性别、使用历史、我的收藏
 * Request Parameters: 
 ```
-  1. String openID
+  1. String sessionKey
 ```
 * Response Parameters：
 ```
-  1. String statusCode
+  0. String statusCode
+  1. String nickName
+  2. String portrait
+  3. String sex
+  4. String history
+  5. String favority
 ```
 * STATUS CODE: 
 ```
@@ -209,8 +216,61 @@ MySQL 5.7.21
   * 200：存在
   * ......
 ```
+* Notice:
+```
+   1.需要将使用历史和我的收藏的ID列表转化成String。
+```
 
-### TODO:
-`
-  1.用户资料和用户记录在本地存不存？
-`
+### 2.7 最热列表获取
+* URL: /get-hotest
+* METHOD: GET
+* Special Header：None
+* Description: 返回最热滤镜列表
+* Request Parameters: 
+```
+  1. String sessionKey
+```
+* Response Parameters：
+```
+  0. String statusCode
+  1. String hotest
+  example：
+  {
+      "statusCode" : "200",
+      "hotest"     : "3\t5\t7",
+}
+```
+* STATUS CODE: 
+```
+  * 400：不存在
+  * 200：存在
+  * ......
+```
+* Notice:
+```
+   1.需要将最热的ID列表转化成String。
+```
+
+### 2.8 滤镜获取
+* URL: /get-filter
+* METHOD: GET
+* Special Header：None
+* Description: 接受一个滤镜ID，返回该滤镜相关信息
+* Request Parameters: 
+```
+  1. String filterID
+  2. String sessionKey
+```
+* Response Parameters：
+```
+  1. String name
+  2. String like
+  3. String photo_url
+  4. String description
+```
+* STATUS CODE: 
+```
+  * 400：不存在
+  * 200：存在
+  * ......
+```
