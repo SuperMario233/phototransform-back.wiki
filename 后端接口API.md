@@ -138,6 +138,7 @@ MySQL 5.7.21
   5. String mobile
   6. String birthday  // "YYYY-MM-DD"
   7. String portrait  // 这里存疑，应当为图片
+  8. String sessionKey
 
 ```
 * Response Parameters：
@@ -148,7 +149,7 @@ MySQL 5.7.21
   example：
   {
      "statusCode" : "401",
-     "sessionKey" : "375245fsdgrd63ghjgh6382"
+     "sessionKey" : "375245fsdgrd63ghjgh6382"  // 仅作为验证，此时前端后端应当都有此用户与sessionKey的对应
   }
 ```
 * STATUS CODE: 
