@@ -196,7 +196,7 @@ MySQL 5.7.21
 * URL: /get-userinfo
 * METHOD: POST
 * Special Header：None
-* Description: 接受一个用户名，返回用户的昵称、头像、性别、使用历史、我的收藏
+* Description: 返回用户的昵称、头像、性别、使用历史、我的收藏
 * Request Parameters: 
 ```
   1. String sessionKey
