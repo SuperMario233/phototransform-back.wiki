@@ -131,15 +131,14 @@ MySQL 5.7.21
 * Description: 接受一个待修改项列表和一个修改内容列表，根据它们修改数据库中的用户资料，然后
 * Request Parameters: 
 ```
-  1. String toBeModify
-  2. String content
-  3. String sessionKey
+  1. String userName
+  2. String pwd
+  3. String nickname
+  4. String sex       // "F" or "M"
+  5. String mobile
+  6. String birthday  // "YYYY-MM-DD"
+  7. String portrait  // 这里存疑，应当为图片
 
-  example:
-  {
-     "toBeModify": "[1,3]",
-     "content": "['nicky','a single man']"
-  } 
 ```
 * Response Parameters：
 ```
@@ -157,11 +156,6 @@ MySQL 5.7.21
   * 401：用户不存在
   * 200：成功
   * ......
-```
-* Notice:
-```
-   1.两个请求参数实际上是字符串后的List，要求python可以解析
-   2.个人资料的项目用数字代表
 ```
 
 ### 2.5 渲染图片
