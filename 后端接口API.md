@@ -14,6 +14,8 @@ HTTP Body包含具体错误描述信息
 ### 1.3 请求url
 暂时直接通过服务器公网IP访问，公网IP为：39.107.120.201
 
+**更新公网IP：47.92.69.29，正式端口80，用户测试端口8000，目前用户测试没有接入正式端口**
+
 ### 1.4 后端平台说明
 ```
 后端使用：
@@ -27,19 +29,25 @@ MySQL 5.7.21
 
 
 ## 2.具体接口
-### 2.1 发送短信验证码
+### 2.1 用户相关接口
+
+#### 2.1.1 发送短信验证码（废弃）
+
 * URL: /auth-code
 * METHOD: POST
 * Special Header：None
 * Description: 接受一个手机号，后台向该手机发送一条验证码短信，并返回验证码内容。 
 * Request Parameters: 
+
 ```
-  1. String mobile
+  String mobile
 ```
+
 * Response Parameters：
+
 ```
-  1. String statusCode
-  2. String authCode
+  String statusCode
+  String authCode
 
   example：
   {
@@ -47,60 +55,32 @@ MySQL 5.7.21
      "authCode" : "452369"
   }
 ```
-* STATUS CODE: 
+
+* statusCode: 
+
 ```
   * 412：手机号错误等
   * 200：成功
   * ......
 ```
 
-### 2.2 登录
+#### 2.1.2 登录
 * URL: /sign-in
 * METHOD: POST
 * Special Header：None
-* Description: 接受用户名和密码，在数据库中比对之后，返回登录操作的结果和用户对应的sessionKey。 对于qq用户，就把openID作为用户名，密码为空。
+* Description: 接受用户名和密码，在数据库中比对之后，返回登录操作的结果和用户对应的sessionKey。 对于qq用户，检查openid是否存在于数据库，如果不存在则生成一个用户账户username。后端判断逻辑，如果pwd为空则为qq用户。
 * Request Parameters: 
-```
-  1. String userName
-  2. String pwd
-```
-* Response Parameters：
-```
-  1. String statusCode
-  2. String sessionKey
 
-  example：
-  {
-     "statusCode" : "401",
-     "sessionKey" : "375245fsdgrd63ghjgh6382"
-  }
 ```
-* STATUS CODE: 
-```
-  * 401：账号或密码错误
-  * 200：成功
-  * ......
+  String userName
+  String pwd
 ```
 
-### 2.3 注册
-* URL: /sign-up
-* METHOD: POST
-* Special Header：None
-* Description: 接受一系列用户资料，然后讲新用户插入到数据库中，并生成其sessionKey，最后返回处理结果和sessionKey。 
-* Request Parameters: 
-```
-  1. String userName
-  2. String pwd
-  3. String nickName
-  4. String sex
-  5. String mobile
-  6. String birthday
-  7. String portrait
-```
 * Response Parameters：
+
 ```
-  1. String statusCode
-  2. String sessionKey
+  String statusCode
+  String sessionKey
 
   example：
   {
@@ -108,58 +88,154 @@ MySQL 5.7.21
      "sessionKey" : "375245fsdgrd63ghjgh6382"
   }
 ```
+
+* statusCode: 
+
+```
+  * 401：账号或密码错误
+  * 200：成功
+```
+
+#### 2.1.3 注册
+* URL: /sign-up
+* METHOD: POST
+* Special Header：None
+* Description: 接受一系列用户资料，然后讲新用户插入到数据库中，并生成其sessionKey，最后返回处理结果和sessionKey。 
+* Request Parameters: 
+
+```
+  String userName
+  String pwd
+  String nickName
+  String sex
+  String mobile
+  String birthday
+  String portrait
+```
+
+* Response Parameters：
+
+```
+  String statusCode
+  String sessionKey
+
+```
+
 * STATUS CODE: 
+
 ```
   * 401：用户已经被注册
   * 200：成功
-  * ......
-```
-* Notice:
-```
-   1.昵称只能由字母、数字和下划线构成。
-   2.账号只能由字母和数字构成，而且必须二者皆有。
-   3.密码不得短于5位，且必须包含数字和字母。密码在后端先使用AES256算法解码，密钥为1Hbfh667adfASDFG,然后拼接一段salt，再做一次md5， 
-     再存入数据库中。
-   4.性别男用M表示，女用F表示
-   5.生日格式为 yyyy-mm--dd
 ```
 
-### 2.4 修改用户资料
+* Notice:
+
+```
+   1.昵称只能由字母、数字和下划线构成。
+   2.账号只能由字母和数字构成，而且必须二者皆有。后端不会检查合法性，只检查是否存在
+   3.密码不得短于5位，且必须包含数字和字母。密码在后端先使用AES256算法解码，密钥为1Hbfh667adfASDFG,然后拼接一段salt，再做一次md5， 后端不会检查合法性。
+     再存入数据库中。
+   4.性别男用M表示，女用F表示
+   5.生日格式为 yyyy-mm-dd
+```
+
+#### 2.1.4 修改用户资料
 * URL: /modifiy-user
 * METHOD: POST
 * Special Header：None
 * Description: 接受一个待修改项列表和一个修改内容列表，根据它们修改数据库中的用户资料，然后
 * Request Parameters: 
-```
-  1. String userName
-  2. String pwd
-  3. String nickname
-  4. String sex        "F" or "M"
-  5. String mobile
-  6. String birthday   "YYYY-MM-DD"
-  7. String portrait   这里存疑，应当为图片
-  8. String sessionKey
 
 ```
+  String userName
+  String pwd
+  String nickname
+  String sex   
+  String mobile
+  String birthday 
+  String portrait
+  String sessionKey
+
+```
+
 * Response Parameters：
-```
-  1. String statusCode
-  2. String sessionKey
 
-  example：
-  {
-     "statusCode" : "401",
-     "sessionKey" : "375245fsdgrd63ghjgh6382"   仅作为验证，此时前端后端应当都有此用户与sessionKey的对应
-  }
 ```
+  String statusCode
+  String sessionKey
+```
+
 * STATUS CODE: 
+
+
 ```
   * 401：用户不存在
   * 200：成功
+```
+
+* Notice:
+
+```
+   1.昵称不可以修改
+```
+
+#### 2.1.5 用户信息获取
+* URL: /get-userinfo
+* METHOD: POST
+* Special Header：None
+* Description: 返回用户的昵称、头像、性别、使用历史、我的收藏
+* Request Parameters: 
+
+
+```
+  String sessionKey
+```
+
+* Response Parameters：
+
+
+```
+  String statusCode
+  String nickName
+  String portrait
+  String sex
+  String history
+  String favority
+```
+
+* STATUS CODE: 
+
+```
+  * 400：不存在
+  * 200：存在
   * ......
 ```
 
-### 2.5 渲染图片
+* Notice:
+
+```
+   1.需要将使用历史和我的收藏的ID列表转化成String。
+```
+
+#### 2.1.6 退出登录
+* URL: /log-out
+* METHOD: GET
+* Special Header：None
+* Description: 
+* Request Parameters: 
+
+```
+  String sessionKey
+```
+
+* Notice:
+
+```
+   1.没有返回内容。
+```
+
+### 2.2 滤镜相关接口
+#### 2.2.1 渲染图片
 * URL: /render
 * METHOD: GET
 * Special Header：None
@@ -187,36 +263,7 @@ MySQL 5.7.21
    2.style为风格编号。
 ```
 
-### 2.6 用户信息获取
-* URL: /get-userinfo
-* METHOD: POST
-* Special Header：None
-* Description: 返回用户的昵称、头像、性别、使用历史、我的收藏
-* Request Parameters: 
-```
-  1. String sessionKey
-```
-* Response Parameters：
-```
-  0. String statusCode
-  1. String nickName
-  2. String portrait
-  3. String sex
-  4. String history
-  5. String favority
-```
-* STATUS CODE: 
-```
-  * 400：不存在
-  * 200：存在
-  * ......
-```
-* Notice:
-```
-   1.需要将使用历史和我的收藏的ID列表转化成String。
-```
-
-### 2.7 最热列表获取
+### 2.2.2 最热列表获取
 * URL: /get-hotest
 * METHOD: GET
 * Special Header：None
@@ -246,7 +293,7 @@ MySQL 5.7.21
    1.需要将最热的ID列表转化成String。
 ```
 
-### 2.8 滤镜获取
+### 2.2.3 滤镜获取
 * URL: /get-filter
 * METHOD: GET
 * Special Header：None
@@ -268,15 +315,4 @@ MySQL 5.7.21
   * 400：不存在
   * 200：存在
   * ......
-```
-
-### 2.9 退出登录
-* URL: /log-out
-* METHOD: GET
-* Special Header：None
-* Description: 
-* Request Parameters: 
-```
-  1. String logOut
-  任何字符串都可以
 ```
