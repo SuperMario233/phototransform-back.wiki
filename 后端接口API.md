@@ -269,3 +269,14 @@ MySQL 5.7.21
   * 200：存在
   * ......
 ```
+
+### 2.9 退出登录
+* URL: /log-out
+* METHOD: GET
+* Special Header：None
+* Description: 
+* Request Parameters: 
+```
+  1. String logOut
+  任何字符串都可以
+```
