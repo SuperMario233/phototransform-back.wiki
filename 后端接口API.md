@@ -364,8 +364,9 @@ MySQL 5.7.21
 ```
   1. String name
   2. String like
-  3. String photo_url
-  4. String description
+  3. String tag
+  4. String photo_url
+  5. String description
 ```
 * STATUS CODE: 
 ```
