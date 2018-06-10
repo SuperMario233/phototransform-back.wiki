@@ -217,7 +217,7 @@ MySQL 5.7.21
 
 #### 2.1.6 退出登录
 * URL: /log-out
-* METHOD: GET
+* METHOD: POST
 * Special Header：None
 * Description: 
 * Request Parameters: 
@@ -233,8 +233,8 @@ MySQL 5.7.21
 ```
 
 #### 2.1.7 收藏滤镜
-* URL: /log-out
-* METHOD: GET
+* URL: /star-filter
+* METHOD: POST
 * Special Header：None
 * Description: 
 * Request Parameters: 
@@ -257,11 +257,41 @@ MySQL 5.7.21
   * 200：存在
 ```
 
-
 * Notice:
 
 ```
    1.返回favorite为成功的列表。
+```
+
+#### 2.1.8 取消收藏滤镜
+* URL: /star-remove
+* METHOD: POST
+* Special Header：None
+* Description: 
+* Request Parameters: 
+
+```
+  String sessionKey
+  String remove 
+```
+* Response Parameters：
+
+```
+  String statusCode
+  String remove
+```
+
+* STATUS CODE: 
+
+```
+  * 401：不存在
+  * 200：存在
+```
+
+* Notice:
+
+```
+   1.类似于收藏滤镜。
 ```
 
 ### 2.2 滤镜相关接口
