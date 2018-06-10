@@ -367,6 +367,7 @@ MySQL 5.7.21
   3. String tag
   4. String photo_url
   5. String description
+  6. String statusCode
 ```
 * STATUS CODE: 
 ```
