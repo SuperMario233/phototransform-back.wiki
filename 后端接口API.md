@@ -139,19 +139,16 @@ MySQL 5.7.21
 ```
 
 #### 2.1.4 修改用户资料
-* URL: /modifiy-user
+* URL: /modify-user
 * METHOD: POST
 * Special Header：None
 * Description: 接受一个待修改项列表和一个修改内容列表，根据它们修改数据库中的用户资料，然后
 * Request Parameters: 
 
 ```
-  String userName
   String pwd
   String nickname
   String sex   
-  String mobile
-  String birthday 
   String portrait
   String sessionKey
 
