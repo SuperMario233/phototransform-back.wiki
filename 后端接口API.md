@@ -226,6 +226,23 @@ MySQL 5.7.21
   String sessionKey
 ```
 
+* Notice:
+
+```
+   1.没有返回内容。
+```
+
+#### 2.1.7 收藏滤镜
+* URL: /log-out
+* METHOD: GET
+* Special Header：None
+* Description: 
+* Request Parameters: 
+
+```
+  String sessionKey
+  String favorite 
+```
 * Response Parameters：
 
 ```
@@ -245,25 +262,6 @@ MySQL 5.7.21
 
 ```
    1.返回favorite为成功的列表。
-```
-
-
-#### 2.1.7 收藏滤镜
-* URL: /log-out
-* METHOD: GET
-* Special Header：None
-* Description: 
-* Request Parameters: 
-
-```
-  String sessionKey
-  String favorite 
-```
-
-* Notice:
-
-```
-   1.没有返回内容。
 ```
 
 ### 2.2 滤镜相关接口
