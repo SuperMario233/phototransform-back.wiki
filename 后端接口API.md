@@ -199,21 +199,20 @@ MySQL 5.7.21
   String portrait
   String sex
   String history
-  String favority
+  String favorite
 ```
 
 * STATUS CODE: 
 
 ```
-  * 400：不存在
+  * 401：不存在
   * 200：存在
-  * ......
 ```
 
 * Notice:
 
 ```
-   1.需要将使用历史和我的收藏的ID列表转化成String。
+   1.需要将使用历史和我的收藏的ID列表转化成String,格式为以\t链接的int列表。
 ```
 
 #### 2.1.6 退出登录
@@ -225,6 +224,40 @@ MySQL 5.7.21
 
 ```
   String sessionKey
+```
+
+* Response Parameters：
+
+```
+  String statusCode
+  String favorite
+```
+
+* STATUS CODE: 
+
+```
+  * 401：不存在
+  * 200：存在
+```
+
+
+* Notice:
+
+```
+   1.返回favorite为成功的列表。
+```
+
+
+#### 2.1.7 收藏滤镜
+* URL: /log-out
+* METHOD: GET
+* Special Header：None
+* Description: 
+* Request Parameters: 
+
+```
+  String sessionKey
+  String favorite 
 ```
 
 * Notice:
